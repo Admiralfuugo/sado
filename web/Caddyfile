@@ -1,0 +1,17 @@
+{$DOMAIN} {
+	encode gzip
+	request_body /api/logo {
+		max_size 6MB
+	}
+	handle /tg/* {
+		reverse_proxy backend:8000
+	}
+	handle /api/* {
+		reverse_proxy backend:8000
+	}
+	handle {
+		root * /srv
+		try_files {path} {path}/index.html /index.html
+		file_server
+	}
+}
